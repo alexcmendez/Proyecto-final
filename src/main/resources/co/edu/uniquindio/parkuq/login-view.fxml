@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="co.edu.uniquindio.parkuq.ui.LoginController"
+      style="-fx-background-color: #2c3e50;">
+
+    <padding>
+        <Insets top="60" right="60" bottom="60" left="60"/>
+    </padding>
+
+    <Label text="PARKUQ" style="-fx-font-size: 40; -fx-font-weight: bold; -fx-text-fill: white;"/>
+    <Label text="Sistema de Gestión de Parqueadero" style="-fx-font-size: 13; -fx-text-fill: #bdc3c7;"/>
+
+    <VBox spacing="12" maxWidth="300" style="-fx-background-color: #34495e; -fx-background-radius: 8; -fx-padding: 30;">
+
+        <Label text="Identificación" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+        <TextField fx:id="txtIdentificacion" promptText="Ingrese su identificación"
+                   style="-fx-font-size: 13;"/>
+
+        <Label text="Contraseña" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+        <PasswordField fx:id="txtContrasena" promptText="Ingrese su contraseña"
+                       style="-fx-font-size: 13;"/>
+
+        <Button text="Iniciar Sesión" onAction="#iniciarSesion"
+                maxWidth="Infinity"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8;"/>
+
+        <Label fx:id="lblError" text="" wrapText="true"
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 12;"/>
+    </VBox>
+
+    <Label text="Usuarios: admin/admin123  |  op1/op123"
+           style="-fx-text-fill: #7f8c8d; -fx-font-size: 10;"/>
+</VBox>

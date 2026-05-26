@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.parkuq.ui.OperadorController"
+            style="-fx-background-color: #ecf0f1;">
+
+    <top>
+        <HBox style="-fx-background-color: #2c3e50; -fx-padding: 12 20 12 20;" alignment="CENTER_LEFT" spacing="20">
+            <Label text="PARKUQ" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="|" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;"/>
+            <Label fx:id="lblUsuario" style="-fx-font-size: 13; -fx-text-fill: #bdc3c7;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cerrar Sesión" onAction="#cerrarSesion"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12; -fx-background-radius: 4;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10;">
+
+            <!-- TAB 1: REGISTRAR INGRESO -->
+            <Tab text="Registrar Ingreso">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="15" style="-fx-padding: 25;">
+                        <Label text="Registro de Ingreso de Vehículo"
+                               style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <GridPane hgap="15" vgap="10">
+                            <Label text="Placa:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                                   style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="txtPlacaIngreso" promptText="Ej: ABC123"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="250"/>
+
+                            <Label text="Tipo de Vehículo:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                                   style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cmbTipoVehiculo" prefWidth="250"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Nombre del Conductor:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                                   style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="txtNombreConductor" promptText="Nombre completo"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="250"/>
+
+                            <Label text="Identificación:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                                   style="-fx-font-weight: bold;"/>
+                            <TextField fx:id="txtIdentificacionConductor" promptText="Número de identificación"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="250"/>
+                        </GridPane>
+                        <Button text="Registrar Ingreso" onAction="#registrarIngreso"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 20 8 20;"/>
+                        <Label fx:id="lblResultadoIngreso" text="" wrapText="true" style="-fx-font-size: 13;"/>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- TAB 2: REGISTRAR SALIDA -->
+            <Tab text="Registrar Salida">
+                <VBox spacing="15" style="-fx-padding: 25;">
+                    <Label text="Registro de Salida de Vehículo"
+                           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label text="Placa del vehículo:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtPlacaSalida" promptText="Ej: ABC123" maxWidth="300"/>
+                    <Button text="Registrar Salida" onAction="#registrarSalida"
+                            style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 20 8 20;"/>
+                    <Label fx:id="lblResultadoSalida" text="" wrapText="true" style="-fx-font-size: 14;"/>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 3: VEHÍCULOS EN PARQUEADERO -->
+            <Tab text="Vehículos en Parqueadero">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Vehículos actualmente estacionados"
+                               style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Actualizar" onAction="#actualizarTablaVehiculos"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                    </HBox>
+                    <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colPlaca" text="Placa" prefWidth="100"/>
+                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                            <TableColumn fx:id="colConductor" text="Conductor" prefWidth="180"/>
+                            <TableColumn fx:id="colEspacio" text="Espacio" prefWidth="90"/>
+                            <TableColumn fx:id="colHoraIngreso" text="Hora de Ingreso" prefWidth="150"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No hay vehículos en el parqueadero."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 4: ESPACIOS DISPONIBLES -->
+            <Tab text="Espacios">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Estado de los espacios del parqueadero"
+                               style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Actualizar" onAction="#actualizarTablaEspacios"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                    </HBox>
+                    <TableView fx:id="tablaEspacios" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                            <TableColumn fx:id="colTipoEspacio" text="Tipo" prefWidth="130"/>
+                            <TableColumn fx:id="colEstadoEspacio" text="Estado" prefWidth="150"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No hay espacios registrados."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 5: REPORTES -->
+            <Tab text="Reportes">
+                <VBox spacing="10" style="-fx-padding: 20;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Reportes del Parqueadero"
+                               style="-fx-font-size: 15; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Generar Reporte" onAction="#generarReporte"
+                                style="-fx-background-color: #8e44ad; -fx-text-fill: white; -fx-background-radius: 4; -fx-font-weight: bold;"/>
+                    </HBox>
+                    <TextArea fx:id="txtReporte" editable="false" VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: monospace; -fx-font-size: 13;"
+                              promptText="Haga clic en 'Generar Reporte' para ver el informe..."/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>

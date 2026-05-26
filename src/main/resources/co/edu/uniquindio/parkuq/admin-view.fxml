@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="co.edu.uniquindio.parkuq.ui.AdminController"
+            style="-fx-background-color: #ecf0f1;">
+
+    <top>
+        <HBox style="-fx-background-color: #1a252f; -fx-padding: 12 20 12 20;" alignment="CENTER_LEFT" spacing="20">
+            <Label text="PARKUQ" style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="|" style="-fx-text-fill: #7f8c8d; -fx-font-size: 18;"/>
+            <Label fx:id="lblUsuario" style="-fx-font-size: 13; -fx-text-fill: #bdc3c7;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cerrar Sesión" onAction="#cerrarSesion"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 12; -fx-background-radius: 4;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10;">
+
+            <!-- TAB 1: GESTIÓN DE ESPACIOS -->
+            <Tab text="Gestión de Espacios">
+                <VBox spacing="15" style="-fx-padding: 25;">
+                    <Label text="Gestión de Espacios del Parqueadero"
+                           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Código:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtCodigoEspacio" promptText="Ej: C-006" prefWidth="120"/>
+                        <Label text="Tipo:" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbTipoEspacio" prefWidth="150"/>
+                        <Button text="Agregar Espacio" onAction="#agregarEspacio"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4;"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button text="Deshabilitar Seleccionado" onAction="#deshabilitarEspacio"
+                                style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                        <Button text="Habilitar Seleccionado" onAction="#habilitarEspacio"
+                                style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                        <Button text="Actualizar" onAction="#actualizarTablaEspacios"
+                                style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                    </HBox>
+
+                    <Label fx:id="lblResultadoEspacio" text="" wrapText="true" style="-fx-font-size: 13;"/>
+
+                    <TableView fx:id="tablaEspacios" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                            <TableColumn fx:id="colTipoEspacio" text="Tipo" prefWidth="130"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="150"/>
+                            <TableColumn fx:id="colVehiculo" text="Vehículo Asignado" prefWidth="160"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No hay espacios registrados."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 2: GESTIÓN DE TARIFAS -->
+            <Tab text="Gestión de Tarifas">
+                <VBox spacing="20" style="-fx-padding: 25;">
+                    <Label text="Configuración de Tarifas"
+                           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Label text="Las tarifas se calculan por hora." style="-fx-text-fill: #7f8c8d;"/>
+
+                    <GridPane hgap="20" vgap="12">
+                        <Label text="Tipo de Vehículo" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <Label text="Valor por hora ($)" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               style="-fx-font-weight: bold;"/>
+                        <Label text="Descuento (%)" GridPane.rowIndex="0" GridPane.columnIndex="2"
+                               style="-fx-font-weight: bold;"/>
+
+                        <Label text="Carro" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTarifaCarro" prefWidth="130"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <TextField fx:id="txtDescuentoCarro" prefWidth="100"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+                        <Label text="Motocicleta" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTarifaMoto" prefWidth="130"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <TextField fx:id="txtDescuentoMoto" prefWidth="100"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+                        <Label text="Bicicleta" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTarifaBici" prefWidth="130"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <TextField fx:id="txtDescuentoBici" prefWidth="100"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    </GridPane>
+
+                    <Button text="Guardar Tarifas" onAction="#guardarTarifas"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 13; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 8 20 8 20;"/>
+
+                    <Label fx:id="lblResultadoTarifa" text="" wrapText="true" style="-fx-font-size: 13;"/>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 3: GESTIÓN DE USUARIOS -->
+            <Tab text="Gestión de Usuarios">
+                <VBox spacing="15" style="-fx-padding: 25;">
+                    <Label text="Gestión de Usuarios Autorizados"
+                           style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <GridPane hgap="15" vgap="10">
+                        <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtNombreUsuario" promptText="Nombre completo"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="220"/>
+
+                        <Label text="Identificación:" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtIdentificacionUsuario" promptText="Número de identificación"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="220"/>
+
+                        <Label text="Tipo de Usuario:" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbTipoUsuario" prefWidth="220"
+                                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Rol en el Sistema:" GridPane.rowIndex="3" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cmbRolUsuario" prefWidth="220"
+                                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Contraseña:" GridPane.rowIndex="4" GridPane.columnIndex="0"
+                               style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtContrasenaUsuario" promptText="Contraseña de acceso"
+                                   GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="220"/>
+                    </GridPane>
+
+                    <HBox spacing="10">
+                        <Button text="Agregar Usuario" onAction="#agregarUsuario"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; -fx-padding: 7 15 7 15;"/>
+                        <Button text="Actualizar Lista" onAction="#actualizarTablaUsuarios"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 4;"/>
+                    </HBox>
+
+                    <Label fx:id="lblResultadoUsuario" text="" wrapText="true" style="-fx-font-size: 13;"/>
+
+                    <TableView fx:id="tablaUsuarios" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
+                            <TableColumn fx:id="colIdentificacion" text="Identificación" prefWidth="150"/>
+                            <TableColumn fx:id="colTipoUsuario" text="Tipo" prefWidth="130"/>
+                            <TableColumn fx:id="colRol" text="Rol" prefWidth="120"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="No hay usuarios registrados."/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+</BorderPane>
